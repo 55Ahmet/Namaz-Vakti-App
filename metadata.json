@@ -1,0 +1,6 @@
+{
+  "name": "Namaz Vakti",
+  "description": "Diyanet uyumlu yerel namaz vakitleri, saniyeli geri sayım, 2x1/4x1 yeniden boyutlandırılabilir widget'lar, kıble pusulası ve bip uyarı bildirimleri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="4dp"
+    android:paddingBottom="2dp">
+
+    <!-- All 6 daily prayers row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- İmsak -->
+        <LinearLayout
+            android:id="@+id/notif_slot_imsak"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="4dp"
+            android:paddingHorizontal="2dp">
+
+            <TextView
+                android:id="@+id/notif_lbl_imsak"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="İmsak"
+                android:textColor="@color/notif_text_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/notif_time_imsak"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:text="--:--"
+                android:textColor="@color/notif_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/notif_div_1"
+            android:layout_width="1dp"
+            android:layout_height="22dp"
+            android:background="@color/notif_divider" />
+
+        <!-- Güneş -->
+        <LinearLayout
+            android:id="@+id/notif_slot_gunes"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="4dp"
+            android:paddingHorizontal="2dp">
+
+            <TextView
+                android:id="@+id/notif_lbl_gunes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="Güneş"
+                android:textColor="@color/notif_text_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/notif_time_gunes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:text="--:--"
+                android:textColor="@color/notif_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/notif_div_2"
+            android:layout_width="1dp"
+            android:layout_height="22dp"
+            android:background="@color/notif_divider" />
+
+        <!-- Öğle -->
+        <LinearLayout
+            android:id="@+id/notif_slot_ogle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="4dp"
+            android:paddingHorizontal="2dp">
+
+            <TextView
+                android:id="@+id/notif_lbl_ogle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="Öğle"
+                android:textColor="@color/notif_text_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/notif_time_ogle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:text="--:--"
+                android:textColor="@color/notif_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/notif_div_3"
+            android:layout_width="1dp"
+            android:layout_height="22dp"
+            android:background="@color/notif_divider" />
+
+        <!-- İkindi -->
+        <LinearLayout
+            android:id="@+id/notif_slot_ikindi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="4dp"
+            android:paddingHorizontal="2dp">
+
+            <TextView
+                android:id="@+id/notif_lbl_ikindi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="İkindi"
+                android:textColor="@color/notif_text_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/notif_time_ikindi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:text="--:--"
+                android:textColor="@color/notif_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/notif_div_4"
+            android:layout_width="1dp"
+            android:layout_height="22dp"
+            android:background="@color/notif_divider" />
+
+        <!-- Akşam -->
+        <LinearLayout
+            android:id="@+id/notif_slot_aksam"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="4dp"
+            android:paddingHorizontal="2dp">
+
+            <TextView
+                android:id="@+id/notif_lbl_aksam"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="Akşam"
+                android:textColor="@color/notif_text_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/notif_time_aksam"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:text="--:--"
+                android:textColor="@color/notif_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/notif_div_5"
+            android:layout_width="1dp"
+            android:layout_height="22dp"
+            android:background="@color/notif_divider" />
+
+        <!-- Yatsı -->
+        <LinearLayout
+            android:id="@+id/notif_slot_yatsi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="4dp"
+            android:paddingHorizontal="2dp">
+
+            <TextView
+                android:id="@+id/notif_lbl_yatsi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="Yatsı"
+                android:textColor="@color/notif_text_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/notif_time_yatsi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:text="--:--"
+                android:textColor="@color/notif_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Footer: remaining countdown + city/district -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="2dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Kalan Süre: "
+            android:textColor="@color/notif_text_secondary"
+            android:textSize="12sp" />
+
+        <Chronometer
+            android:id="@+id/notif_expanded_countdown"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:textColor="@color/notif_text_primary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/notif_expanded_location"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="İSTANBUL"
+            android:textColor="@color/notif_text_secondary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>

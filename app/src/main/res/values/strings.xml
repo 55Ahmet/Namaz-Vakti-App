@@ -1,0 +1,92 @@
+<resources>
+    <string name="app_name">Namaz Vakti</string>
+
+    <!-- Navigation -->
+    <string name="nav_prayers">Vakitler</string>
+    <string name="nav_qibla">Kıble</string>
+    <string name="nav_widgets">Widget</string>
+    <string name="nav_explore">Keşfet</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <!-- Explore -->
+    <string name="explore_title">Keşfet</string>
+    <string name="explore_yearly_title">Yıllık Namaz Vakitleri</string>
+    <string name="explore_religious_title">Dini Günler</string>
+    <string name="explore_holidays_title">Resmi Tatiller</string>
+
+    <!-- Prayer names -->
+    <string name="prayer_imsak">İmsak</string>
+    <string name="prayer_gunes">Güneş</string>
+    <string name="prayer_ogle">Öğle</string>
+    <string name="prayer_ikindi">İkindi</string>
+    <string name="prayer_aksam">Akşam</string>
+    <string name="prayer_yatsi">Yatsı</string>
+
+    <!-- Home screen -->
+    <string name="next_prayer_label">Sıradaki Vakit</string>
+    <string name="remaining_time_label">Kalan süre</string>
+    <string name="offline_badge">Çevrimdışı önbellek</string>
+    <string name="source_diyanet">Diyanet Verisi</string>
+    <string name="source_aladhan_diyanet">Diyanet Hesabı (Aladhan)</string>
+    <string name="refresh_cd">Vakitleri yenile</string>
+    <string name="select_location_cd">Şehir ve ilçe seç</string>
+    <string name="gps_detect_cd">GPS ile konum bul</string>
+
+    <!-- Location selection -->
+    <string name="location_sheet_title">Şehir ve İlçe Seçimi</string>
+    <string name="use_gps_button">GPS ile Otomatik Bul</string>
+    <string name="search_city_hint">İl ara…</string>
+    <string name="search_district_hint">İlçe ara…</string>
+    <string name="select_city_step">İl Seçin</string>
+    <string name="select_district_step">İlçe Seçin</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_beep_name">Namaz Vakti (Bip Tonu)</string>
+    <string name="notif_channel_beep_desc">Vakit girdiğinde özel bip.wav uyarı sesiyle bildirim verir.</string>
+    <string name="notif_channel_silent_name">Namaz Vakti (Sessiz)</string>
+    <string name="notif_channel_silent_desc">Vakit girdiğinde sessiz bildirim gösterir.</string>
+    <string name="notif_title_format">%1$s vakti girdi</string>
+    <string name="notif_body_format">%1$s için %2$s vakti (%3$s).</string>
+    <string name="notif_action_stop">Durdur</string>
+
+    <!-- Widgets -->
+    <string name="widget_compact_name">Namaz Vakti 2x1</string>
+    <string name="widget_compact_desc">Sıradaki namaz vaktini ve canlı geri sayımı gösteren kompakt, boyutlandırılabilir widget.</string>
+    <string name="widget_wide_name">Namaz Vakti 4x1</string>
+    <string name="widget_wide_desc">Tüm günlük vakitleri, şehri ve sıradaki vakit geri sayımını gösteren geniş, boyutlandırılabilir widget.</string>
+    <string name="widget_loading">Vakitler yükleniyor…</string>
+    <string name="widget_no_data">Şehir seçmek için dokunun</string>
+
+    <!-- Themes -->
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_black">Siyah</string>
+    <string name="theme_transparent">Şeffaf</string>
+    <string name="auto_night_title">Otomatik Gece Teması</string>
+    <string name="auto_night_desc">Akşam–İmsak arasında otomatik koyu/siyah tema uygular.</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">Kıble Pusulası</string>
+    <string name="qibla_aligned">Kıble yönündesiniz</string>
+    <string name="qibla_turn_right">Sağa dönün</string>
+    <string name="qibla_turn_left">Sola dönün</string>
+    <string name="qibla_angle_label">Kıble Açısı</string>
+    <string name="qibla_heading_label">Cihaz Yönü</string>
+    <string name="qibla_distance_label">Kabe\'ye Uzaklık</string>
+    <string name="qibla_sensor_missing">Bu cihazda pusula sensörü bulunamadı. Kıble açısını referans alabilirsiniz.</string>
+    <string name="qibla_calibration_hint">Daha doğru ölçüm için telefonu 8 şeklinde hareket ettirerek kalibre edin.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="notifications_section">Bildirimler ve Ses</string>
+    <string name="enable_notifications">Vakit Bildirimleri</string>
+    <string name="enable_sound">Bip Uyarı Sesi (bip.wav)</string>
+    <string name="test_notification">Test Bildirimi Gönder</string>
+    <string name="test_beep">Bip Sesini Dinle</string>
+    <string name="theme_section">Uygulama Teması</string>
+    <string name="widget_theme_section">Widget Görünümü</string>
+    <string name="widget_preview_hint">Değişiklikler ana ekrandaki 2x1 ve 4x1 widget\'lara anında uygulanır.</string>
+    <string name="location_section">Konum</string>
+    <string name="manual_location">Konum Değiştir</string>
+    <string name="battery_info">Düşük pil tüketimi için widget geri sayımları sistem kronometresi ile çalışır, gereksiz arka plan servisi çalıştırılmaz.</string>
+</resources>
