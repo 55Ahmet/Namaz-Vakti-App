@@ -263,6 +263,18 @@ class NamazViewModel(application: Application) : AndroidViewModel(application) {
     fun setWidgetTheme(mode: WidgetThemeMode) {
         viewModelScope.launch {
             repository.preferences.setWidgetTheme(mode)
+            if (mode == WidgetThemeMode.TRANSPARENT &&
+                _uiState.value.settings.widgetTransparencyPercent < 40
+            ) {
+                repository.preferences.setWidgetTransparencyPercent(75)
+            }
+            NamazWidgetUpdater.updateAllWidgets(appContext)
+        }
+    }
+
+    fun setWidgetTransparencyPercent(percent: Int) {
+        viewModelScope.launch {
+            repository.preferences.setWidgetTransparencyPercent(percent)
             NamazWidgetUpdater.updateAllWidgets(appContext)
         }
     }

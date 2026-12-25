@@ -563,8 +563,14 @@ private fun PrayerTimeRow(
         if (effectiveExact) parts.add(alertConfig.soundMode.turkishLabel)
         if (effectivePre) parts.add("${alertConfig.reminderMinutesBefore} dk önce")
         if (hasMute) {
-            if (type == PrayerType.OGLE && alertConfig.fridayMuteEnabled) parts.add("Cuma sessiz")
-            else parts.add("Oto sessiz")
+            if (type == PrayerType.OGLE && alertConfig.fridayMuteEnabled) {
+                parts.add(
+                    if (alertConfig.fridayMuteMode == com.example.data.AutoMuteMode.VIBRATE) "Cuma titreşim"
+                    else "Cuma sessiz"
+                )
+            } else {
+                parts.add("Oto sessiz")
+            }
         }
         val alertDesc = if (parts.isEmpty()) "Uyarı kapalı" else parts.joinToString(" · ")
         if (isNotEmpty()) append(" · ")

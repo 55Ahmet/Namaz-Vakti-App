@@ -118,7 +118,7 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
 
                         ScheduledEventKind.FRIDAY_MUTE_START -> {
                             if (config.fridayMuteEnabled) {
-                                AutoMuteController.applyMute(appCtx, repo.preferences, AutoMuteMode.SILENT)
+                                AutoMuteController.applyMute(appCtx, repo.preferences, config.fridayMuteMode)
                             }
                         }
 

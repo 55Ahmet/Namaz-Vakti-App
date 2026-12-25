@@ -34,6 +34,7 @@ data class UserSettings(
     val appTheme: AppThemeMode = AppThemeMode.SYSTEM,
     val autoNightTheme: Boolean = true,
     val widgetTheme: WidgetThemeMode = WidgetThemeMode.DARK,
+    val widgetTransparencyPercent: Int = 8,
     val widgetAutoNightTheme: Boolean = true,
     val notificationsEnabled: Boolean = true,
     val soundEnabled: Boolean = true,
@@ -57,6 +58,7 @@ class UserPreferences(private val context: Context) {
         val APP_THEME = stringPreferencesKey("app_theme")
         val AUTO_NIGHT = booleanPreferencesKey("auto_night_theme")
         val WIDGET_THEME = stringPreferencesKey("widget_theme")
+        val WIDGET_TRANSPARENCY = intPreferencesKey("widget_transparency_percent")
         val WIDGET_AUTO_NIGHT = booleanPreferencesKey("widget_auto_night_theme")
         val NOTIFICATIONS_ENABLED = booleanPreferencesKey("notifications_enabled")
         val SOUND_ENABLED = booleanPreferencesKey("sound_enabled")
@@ -89,6 +91,7 @@ class UserPreferences(private val context: Context) {
         fun autoMuteEnd(t: PrayerType) = intPreferencesKey("pa_${t.name.lowercase()}_mute_end")
 
         fun fridayMuteEnabled(t: PrayerType) = booleanPreferencesKey("pa_${t.name.lowercase()}_fri_mute_enabled")
+        fun fridayMuteMode(t: PrayerType) = stringPreferencesKey("pa_${t.name.lowercase()}_fri_mute_mode")
         fun fridayMuteStart(t: PrayerType) = intPreferencesKey("pa_${t.name.lowercase()}_fri_mute_start")
         fun fridayMuteEnd(t: PrayerType) = intPreferencesKey("pa_${t.name.lowercase()}_fri_mute_end")
         fun fridayReminder(t: PrayerType) = booleanPreferencesKey("pa_${t.name.lowercase()}_fri_reminder")
@@ -122,6 +125,9 @@ class UserPreferences(private val context: Context) {
                 autoMuteStartMinutesBefore = (prefs[Keys.autoMuteStart(type)] ?: 0).coerceIn(0, 120),
                 autoMuteEndMinutesAfter = (prefs[Keys.autoMuteEnd(type)] ?: 20).coerceIn(1, 180),
                 fridayMuteEnabled = prefs[Keys.fridayMuteEnabled(type)] ?: false,
+                fridayMuteMode = runCatching {
+                    prefs[Keys.fridayMuteMode(type)]?.let { AutoMuteMode.valueOf(it) } ?: AutoMuteMode.SILENT
+                }.getOrDefault(AutoMuteMode.SILENT),
                 fridayMuteStartMinutesBefore = (prefs[Keys.fridayMuteStart(type)] ?: 7).coerceIn(0, 120),
                 fridayMuteEndMinutesAfter = (prefs[Keys.fridayMuteEnd(type)] ?: 30).coerceIn(1, 180),
                 fridayReminderEnabled = prefs[Keys.fridayReminder(type)] ?: true
@@ -142,6 +148,9 @@ class UserPreferences(private val context: Context) {
             widgetTheme = runCatching {
                 WidgetThemeMode.valueOf(prefs[Keys.WIDGET_THEME] ?: WidgetThemeMode.DARK.name)
             }.getOrDefault(WidgetThemeMode.DARK),
+            widgetTransparencyPercent = (prefs[Keys.WIDGET_TRANSPARENCY]
+                ?: if (prefs[Keys.WIDGET_THEME] == WidgetThemeMode.TRANSPARENT.name) 80 else 8
+            ).coerceIn(0, 100),
             widgetAutoNightTheme = prefs[Keys.WIDGET_AUTO_NIGHT] ?: true,
             notificationsEnabled = prefs[Keys.NOTIFICATIONS_ENABLED] ?: true,
             soundEnabled = globalSound,
@@ -186,6 +195,7 @@ class UserPreferences(private val context: Context) {
             p[Keys.autoMuteEnd(type)] = config.autoMuteEndMinutesAfter.coerceIn(1, 180)
 
             p[Keys.fridayMuteEnabled(type)] = config.fridayMuteEnabled
+            p[Keys.fridayMuteMode(type)] = config.fridayMuteMode.name
             p[Keys.fridayMuteStart(type)] = config.fridayMuteStartMinutesBefore.coerceIn(0, 120)
             p[Keys.fridayMuteEnd(type)] = config.fridayMuteEndMinutesAfter.coerceIn(1, 180)
             p[Keys.fridayReminder(type)] = config.fridayReminderEnabled
@@ -244,6 +254,10 @@ class UserPreferences(private val context: Context) {
 
     suspend fun setWidgetTheme(mode: WidgetThemeMode) {
         context.dataStore.edit { it[Keys.WIDGET_THEME] = mode.name }
+    }
+
+    suspend fun setWidgetTransparencyPercent(percent: Int) {
+        context.dataStore.edit { it[Keys.WIDGET_TRANSPARENCY] = percent.coerceIn(0, 100) }
     }
 
     suspend fun setWidgetAutoNightTheme(enabled: Boolean) {

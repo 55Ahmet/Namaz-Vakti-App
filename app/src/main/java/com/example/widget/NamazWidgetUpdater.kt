@@ -9,6 +9,7 @@ import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
+import android.provider.AlarmClock
 import android.widget.RemoteViews
 import com.example.MainActivity
 import com.example.R
@@ -26,6 +27,7 @@ import kotlinx.coroutines.withContext
 object NamazWidgetUpdater {
 
     const val ACTION_REFRESH_WIDGETS = "com.aistudio.namazvakti.trqkmz.ACTION_REFRESH_WIDGETS"
+    private const val REQUEST_CODE_CLOCK = 9001
 
     private data class WidgetPalette(
         val bgRes: Int,
@@ -95,17 +97,23 @@ object NamazWidgetUpdater {
         )
     }
 
+    enum class WidgetSizeType { COMPACT_2X1, WIDE_4X1, LARGE_4X2 }
+
     private enum class LayoutTier { MICRO, COMPACT_2X1, WIDE_4X1, EXPANDED }
 
-    private fun chooseLayoutTier(options: Bundle?, isDefaultWide: Boolean): LayoutTier {
+    private fun chooseLayoutTier(options: Bundle?, defaultSize: WidgetSizeType): LayoutTier {
         val minWidth = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0) ?: 0
         val minHeight = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0) ?: 0
 
         if (minWidth == 0 && minHeight == 0) {
-            return if (isDefaultWide) LayoutTier.WIDE_4X1 else LayoutTier.COMPACT_2X1
+            return when (defaultSize) {
+                WidgetSizeType.COMPACT_2X1 -> LayoutTier.COMPACT_2X1
+                WidgetSizeType.WIDE_4X1 -> LayoutTier.WIDE_4X1
+                WidgetSizeType.LARGE_4X2 -> LayoutTier.EXPANDED
+            }
         }
         return when {
-            minWidth >= 190 && minHeight >= 115 -> LayoutTier.EXPANDED
+            minWidth >= 190 && minHeight >= 100 -> LayoutTier.EXPANDED
             minWidth >= 220 -> LayoutTier.WIDE_4X1
             minWidth < 130 -> LayoutTier.MICRO
             else -> LayoutTier.COMPACT_2X1
@@ -124,7 +132,7 @@ object NamazWidgetUpdater {
         )
         compactIds.forEach { id ->
             val options = manager.getAppWidgetOptions(id)
-            val views = buildRemoteViews(appCtx, settings, today, tomorrow, options, isDefaultWide = false)
+            val views = buildRemoteViews(appCtx, settings, today, tomorrow, options, WidgetSizeType.COMPACT_2X1)
             manager.updateAppWidget(id, views)
         }
 
@@ -133,11 +141,20 @@ object NamazWidgetUpdater {
         )
         wideIds.forEach { id ->
             val options = manager.getAppWidgetOptions(id)
-            val views = buildRemoteViews(appCtx, settings, today, tomorrow, options, isDefaultWide = true)
+            val views = buildRemoteViews(appCtx, settings, today, tomorrow, options, WidgetSizeType.WIDE_4X1)
             manager.updateAppWidget(id, views)
         }
 
-        if (compactIds.isNotEmpty() || wideIds.isNotEmpty()) {
+        val largeIds = manager.getAppWidgetIds(
+            ComponentName(appCtx, NamazWidgetLargeProvider::class.java)
+        )
+        largeIds.forEach { id ->
+            val options = manager.getAppWidgetOptions(id)
+            val views = buildRemoteViews(appCtx, settings, today, tomorrow, options, WidgetSizeType.LARGE_4X2)
+            manager.updateAppWidget(id, views)
+        }
+
+        if (compactIds.isNotEmpty() || wideIds.isNotEmpty() || largeIds.isNotEmpty()) {
             PrayerAlarmScheduler.scheduleNext(appCtx)
         }
     }
@@ -146,6 +163,16 @@ object NamazWidgetUpdater {
         context: Context,
         appWidgetIds: IntArray,
         isDefaultWide: Boolean
+    ) = updateWidgetIds(
+        context = context,
+        appWidgetIds = appWidgetIds,
+        defaultSize = if (isDefaultWide) WidgetSizeType.WIDE_4X1 else WidgetSizeType.COMPACT_2X1
+    )
+
+    suspend fun updateWidgetIds(
+        context: Context,
+        appWidgetIds: IntArray,
+        defaultSize: WidgetSizeType
     ) = withContext(Dispatchers.IO) {
         val appCtx = context.applicationContext
         val manager = AppWidgetManager.getInstance(appCtx)
@@ -155,7 +182,7 @@ object NamazWidgetUpdater {
 
         appWidgetIds.forEach { id ->
             val options = manager.getAppWidgetOptions(id)
-            val views = buildRemoteViews(appCtx, settings, today, tomorrow, options, isDefaultWide)
+            val views = buildRemoteViews(appCtx, settings, today, tomorrow, options, defaultSize)
             manager.updateAppWidget(id, views)
         }
     }
@@ -166,7 +193,7 @@ object NamazWidgetUpdater {
         today: PrayerDay?,
         tomorrow: PrayerDay?,
         options: Bundle?,
-        isDefaultWide: Boolean
+        defaultSize: WidgetSizeType
     ): RemoteViews {
         val now = System.currentTimeMillis()
         val next = today?.let { PrayerTimeUtils.computeNextPrayer(it, tomorrow, now) }
@@ -176,7 +203,7 @@ object NamazWidgetUpdater {
             today = today
         )
         val palette = paletteFor(effectiveTheme)
-        val tier = chooseLayoutTier(options, isDefaultWide)
+        val tier = chooseLayoutTier(options, defaultSize)
 
         val layoutRes = when (tier) {
             LayoutTier.MICRO -> R.layout.widget_namaz_micro
@@ -199,8 +226,11 @@ object NamazWidgetUpdater {
         )
         rv.setOnClickPendingIntent(R.id.widget_root, pi)
 
-        // Apply theme background
-        rv.setInt(R.id.widget_root, "setBackgroundResource", palette.bgRes)
+        // Apply theme background and independent background transparency (text stays crisp)
+        val bgAlpha = ((100 - settings.widgetTransparencyPercent.coerceIn(0, 100)) * 255 / 100)
+            .coerceIn(0, 255)
+        rv.setImageViewResource(R.id.widget_bg_image, palette.bgRes)
+        rv.setInt(R.id.widget_bg_image, "setImageAlpha", bgAlpha)
 
         val shortLocation = settings.districtName.ifBlank { settings.cityName }
         val fullLocation = if (settings.districtName.isNotBlank() &&
@@ -227,6 +257,7 @@ object NamazWidgetUpdater {
             LayoutTier.WIDE_4X1 -> {
                 rv.setTextViewText(R.id.widget_location, fullLocation)
                 rv.setTextColor(R.id.widget_location, palette.primaryText)
+                bindClockShortcut(context, rv, palette)
                 bindNextAndCountdown(rv, next, now, palette, includeTimeInLabel = true)
                 bindAllPrayerSlots(rv, today, next?.type, palette)
             }
@@ -234,17 +265,48 @@ object NamazWidgetUpdater {
             LayoutTier.EXPANDED -> {
                 rv.setTextViewText(R.id.widget_location, fullLocation)
                 rv.setTextColor(R.id.widget_location, palette.primaryText)
-                val dateText = today?.hicriKisa?.takeIf { it.isNotBlank() }
-                    ?: today?.miladiUzun
-                    ?: PrayerTimeUtils.formatTurkishDateLong(PrayerTimeUtils.todayIso(now))
+                val dateText = PrayerTimeUtils.formatWidgetGregorianDate(now)
                 rv.setTextViewText(R.id.widget_date, dateText)
                 rv.setTextColor(R.id.widget_date, palette.secondaryText)
+                bindClockShortcut(context, rv, palette)
                 bindNextAndCountdown(rv, next, now, palette, includeTimeInLabel = true)
                 bindAllPrayerSlots(rv, today, next?.type, palette)
             }
         }
 
         return rv
+    }
+
+    private fun bindClockShortcut(
+        context: Context,
+        rv: RemoteViews,
+        palette: WidgetPalette
+    ) {
+        rv.setTextColor(R.id.widget_clock, palette.primaryText)
+        rv.setOnClickPendingIntent(R.id.widget_clock, createClockPendingIntent(context))
+    }
+
+    private fun createClockPendingIntent(context: Context): PendingIntent {
+        val pm = context.packageManager
+        val showAlarms = Intent(AlarmClock.ACTION_SHOW_ALARMS).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        }
+        val showTimers = Intent(AlarmClock.ACTION_SHOW_TIMERS).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        }
+        val targetIntent = when {
+            showAlarms.resolveActivity(pm) != null -> showAlarms
+            showTimers.resolveActivity(pm) != null -> showTimers
+            else -> Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            }
+        }
+        return PendingIntent.getActivity(
+            context,
+            REQUEST_CODE_CLOCK,
+            targetIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
     }
 
     private fun bindNextAndCountdown(
@@ -320,18 +382,25 @@ object NamazWidgetUpdater {
     }
 
     /**
-     * Requests Android 8+ launcher to pin either the 2x1 or 4x1 widget directly from the app UI.
+     * Requests Android 8+ launcher to pin the 2x1, 4x1, or 4x2 widget directly from the app UI.
      */
-    fun requestPinWidget(context: Context, wide: Boolean): Boolean {
+    fun requestPinWidget(context: Context, size: WidgetSizeType): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
         val manager = AppWidgetManager.getInstance(context)
         if (!manager.isRequestPinAppWidgetSupported) return false
         val provider = ComponentName(
             context,
-            if (wide) NamazWidgetWideProvider::class.java else NamazWidgetCompactProvider::class.java
+            when (size) {
+                WidgetSizeType.COMPACT_2X1 -> NamazWidgetCompactProvider::class.java
+                WidgetSizeType.WIDE_4X1 -> NamazWidgetWideProvider::class.java
+                WidgetSizeType.LARGE_4X2 -> NamazWidgetLargeProvider::class.java
+            }
         )
         return manager.requestPinAppWidget(provider, null, null)
     }
+
+    fun requestPinWidget(context: Context, wide: Boolean): Boolean =
+        requestPinWidget(context, if (wide) WidgetSizeType.WIDE_4X1 else WidgetSizeType.COMPACT_2X1)
 
     fun sendRefreshBroadcast(context: Context) {
         val intent = Intent(ACTION_REFRESH_WIDGETS).apply {

@@ -54,8 +54,12 @@
     <string name="widget_compact_desc">Sıradaki namaz vaktini ve canlı geri sayımı gösteren kompakt, boyutlandırılabilir widget.</string>
     <string name="widget_wide_name">Namaz Vakti 4x1</string>
     <string name="widget_wide_desc">Tüm günlük vakitleri, şehri ve sıradaki vakit geri sayımını gösteren geniş, boyutlandırılabilir widget.</string>
+    <string name="widget_large_name">Namaz Vakti 4x2</string>
+    <string name="widget_large_desc">Konum, tarih, canlı geri sayım ve 6 vakti 2 satır halinde gösteren büyük, boyutlandırılabilir widget.</string>
     <string name="widget_loading">Vakitler yükleniyor…</string>
     <string name="widget_no_data">Şehir seçmek için dokunun</string>
+    <string name="widget_clock_content_desc">Saat uygulamasını aç</string>
+    <string name="about_title">Hakkında</string>
 
     <!-- Themes -->
     <string name="theme_light">Açık</string>
@@ -85,8 +89,18 @@
     <string name="test_beep">Bip Sesini Dinle</string>
     <string name="theme_section">Uygulama Teması</string>
     <string name="widget_theme_section">Widget Görünümü</string>
-    <string name="widget_preview_hint">Değişiklikler ana ekrandaki 2x1 ve 4x1 widget\'lara anında uygulanır.</string>
+    <string name="widget_transparency_title">Arka Plan Şeffaflığı</string>
+    <string name="widget_transparency_opaque">Opak</string>
+    <string name="widget_transparency_clear">Tam Şeffaf</string>
+    <string name="widget_preview_hint">Değişiklikler ana ekrandaki 2x1, 4x1 ve 4x2 widget\'lara anında uygulanır.</string>
     <string name="location_section">Konum</string>
     <string name="manual_location">Konum Değiştir</string>
     <string name="battery_info">Düşük pil tüketimi için widget geri sayımları sistem kronometresi ile çalışır, gereksiz arka plan servisi çalıştırılmaz.</string>
+    <string name="battery_optimization_title">Pil Optimizasyonu</string>
+    <string name="battery_optimization_unrestricted_desc">Kısıtlama yok. Bildirimler, ezan alarmları ve widget güncellemeleri zamanında çalışır.</string>
+    <string name="battery_optimization_restricted_desc">Vakit bildirimlerinin ve alarmların gecikmemesi için bu uygulamada pil kısıtlamasını kapatmanız önerilir.</string>
+    <string name="battery_optimization_status_ok">Kısıtlama yok</string>
+    <string name="battery_optimization_status_limited">Kısıtlı</string>
+    <string name="battery_optimization_action">Ayarla</string>
+    <string name="battery_optimization_open_error">Pil optimizasyonu ayarları açılamadı.</string>
 </resources>

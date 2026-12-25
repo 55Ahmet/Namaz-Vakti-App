@@ -28,6 +28,16 @@
         android:name="android.hardware.location.gps"
         android:required="false" />
 
+    <!-- Narrow intent visibility so tapping the widget clock can resolve the Clock app -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.SHOW_ALARMS" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SHOW_TIMERS" />
+        </intent>
+    </queries>
+
     <application
         android:name=".NamazVaktiApp"
         android:allowBackup="true"
@@ -76,6 +86,20 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_namaz_wide_info" />
+        </receiver>
+
+        <!-- 4x2 Large Resizable Widget -->
+        <receiver
+            android:name=".widget.NamazWidgetLargeProvider"
+            android:exported="true"
+            android:label="@string/widget_large_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.aistudio.namazvakti.trqkmz.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_namaz_large_info" />
         </receiver>
 
         <!-- Scheduled prayer alarm & widget transition receiver -->

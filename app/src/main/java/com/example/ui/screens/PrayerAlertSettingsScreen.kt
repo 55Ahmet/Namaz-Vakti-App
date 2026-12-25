@@ -576,7 +576,35 @@ fun PrayerAlertSettingsScreen(
                         enter = expandVertically() + fadeIn(),
                         exit = shrinkVertically() + fadeOut()
                     ) {
-                        Column(modifier = Modifier.padding(top = 10.dp, bottom = 10.dp)) {
+                        Column(modifier = Modifier.padding(top = 8.dp, bottom = 10.dp)) {
+                            AutoMuteMode.entries.forEach { mode ->
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .clickable { update(config.copy(fridayMuteMode = mode)) }
+                                        .padding(vertical = 2.dp)
+                                        .testTag("friday_mute_mode_${mode.name.lowercase()}")
+                                ) {
+                                    RadioButton(
+                                        selected = config.fridayMuteMode == mode,
+                                        onClick = { update(config.copy(fridayMuteMode = mode)) },
+                                        colors = RadioButtonDefaults.colors(
+                                            selectedColor = MaterialTheme.colorScheme.primary
+                                        )
+                                    )
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text(
+                                        text = mode.turkishLabel,
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = MaterialTheme.colorScheme.onBackground
+                                    )
+                                }
+                            }
+
+                            Spacer(modifier = Modifier.height(10.dp))
+
                             MinuteOutlinedField(
                                 label = "(dakika) önce başlat",
                                 value = fridayStartText,

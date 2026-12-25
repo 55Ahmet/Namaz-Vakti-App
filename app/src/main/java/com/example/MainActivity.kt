@@ -374,6 +374,7 @@ private fun ActiveTabContent(
         AppTab.WIDGETS -> WidgetStudioScreen(
             uiState = uiState,
             onSelectWidgetTheme = { vm.setWidgetTheme(it) },
+            onChangeWidgetTransparency = { vm.setWidgetTransparencyPercent(it) },
             onToggleWidgetAutoNight = { vm.setWidgetAutoNightTheme(it) },
             onShowMessage = onShowMessage
         )

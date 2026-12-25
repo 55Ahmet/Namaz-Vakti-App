@@ -97,6 +97,7 @@ data class PrayerAlertConfig(
     val autoMuteEndMinutesAfter: Int = 20,
     // Cuma Namazı Sessize Alma (only for Öğle)
     val fridayMuteEnabled: Boolean = false,
+    val fridayMuteMode: AutoMuteMode = AutoMuteMode.SILENT,
     val fridayMuteStartMinutesBefore: Int = 7,
     val fridayMuteEndMinutesAfter: Int = 30,
     val fridayReminderEnabled: Boolean = true
@@ -498,5 +499,23 @@ object PrayerTimeUtils {
         } catch (_: Exception) {
             isoDate
         }
+    }
+
+    fun formatWidgetGregorianDate(nowMillis: Long = System.currentTimeMillis()): String {
+        val cal = Calendar.getInstance().apply { timeInMillis = nowMillis }
+        val day = cal.get(Calendar.DAY_OF_MONTH)
+        val month = cal.get(Calendar.MONTH) + 1
+        val year = cal.get(Calendar.YEAR)
+        val dayShort = when (cal.get(Calendar.DAY_OF_WEEK)) {
+            Calendar.MONDAY -> "Pzt."
+            Calendar.TUESDAY -> "Sal."
+            Calendar.WEDNESDAY -> "Çar."
+            Calendar.THURSDAY -> "Per."
+            Calendar.FRIDAY -> "Cum."
+            Calendar.SATURDAY -> "Cmt."
+            Calendar.SUNDAY -> "Paz."
+            else -> ""
+        }
+        return String.format(Locale.US, "%02d.%02d.%04d- %s", day, month, year, dayShort)
     }
 }
